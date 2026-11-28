@@ -14,10 +14,12 @@ import userRoutes from "./routes/user.js";
 import uploadRoute from "./routes/upload.js";
 import stripeWebhookRouter from "./routes/stripeWebhook.js";
 import paypalRoutes from "./routes/paypal.js";
+
 // Fix DNS (évite bugs Mongo / Stripe sur Windows)
 dns.setDefaultResultOrder("ipv4first");
 
 const app = express();
+
 // --------------------
 // DEBUG DES REQUÊTES
 // --------------------
@@ -25,6 +27,7 @@ app.use((req, res, next) => {
   console.log("➡️ REQUEST :", req.method, req.originalUrl);
   next();
 });
+
 // --------------------
 // CORS (IMPORTANT)
 // --------------------
@@ -34,11 +37,11 @@ app.use(
       "http://localhost:3000",
       "http://localhost:5173",
       "https://atlasiakids.fr",
-      "https://www.atlasiakids.fr",
+      "https://atlasiakids.fr",
       "https://atlasiakids.com",
-      "https://www.atlasiakids.com",
+      "https://atlasiakids.com",
     ],
- methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     credentials: true,
   })
 );
@@ -109,12 +112,27 @@ mongoose
     console.error("❌ MongoDB erreur:", err.message);
     process.exit(1);
   });
- // ✅ DÜZELTİLMİŞ SUNUCUYU UYANIK TUTMA MEKANİZMASI (GERÇEK API PİNGİ)
+
+// ✅ SUNUCUYU UYANIK TUTMA MEKANİZMASI (AVRUPA SAATİYLE 02:00 - 07:00 UYKU MODU)
 setInterval(async () => {
   try {
-    // Sadece ana sayfayı değil, dergileri listeleyen gerçek API rotasını pingleterek veritabanını canlı tutuyoruz:
-    const GERCEK_API_ROTASI = "https://atlasiakids-backend.onrender.com"; 
-    
+    // Orta Avrupa saatine (Fransa/Almanya vb.) göre mevcut saati al (0 - 23 arası)
+    const euHour = new Date().toLocaleString("en-US", {
+      timeZone: "Europe/Paris",
+      hour: "numeric",
+      hour12: false,
+    });
+    const hour = parseInt(euHour, 10);
+
+    // Avrupa saatiyle gece 02:00 ile sabah 07:00 arasındaysa ping atma (sunucu uyusun)
+    if (hour >= 2 && hour < 7) {
+      console.log("💤 Gece uykusu saati (02:00 - 07:00 CET). Ping atlanıyor...");
+      return;
+    }
+
+    // Dergileri listeleyen gerçek API rotasını pingleterek MongoDB ve Render'ı canlı tutuyoruz
+    const GERCEK_API_ROTASI = "https://atlasiakids-backend.onrender.com";
+
     const response = await fetch(GERCEK_API_ROTASI);
     if (response.ok) {
       console.log("⏰ Dergi API'si başarıyla pinglendi. MongoDB ve Render %100 uyanık tutuluyor.");
@@ -122,5 +140,4 @@ setInterval(async () => {
   } catch (err) {
     console.error("⏰ Ping Hatası:", err.message);
   }
-}, 1000 * 60 * 14); // Her 14 dakikada bir çalışmaya devam eder
-
+}, 1000 * 60 * 14); // Her 14 dakikada bir kontrol eder
