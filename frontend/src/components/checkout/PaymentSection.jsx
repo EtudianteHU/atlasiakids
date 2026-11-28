@@ -1,9 +1,7 @@
 import React from "react";
-import { PayPalOneTimePaymentButton } from "@paypal/react-paypal-js/sdk-v6";
-// Importation de vos logos depuis src/images
 import visaLogo from "../../images/visa.png";
 import mastercardLogo from "../../images/mastercard.png";
-import paypalLogo from "..//../images/paypal.png";
+import paypalLogo from "../../images/paypal.png";
 
 const API_URL = process.env.REACT_APP_API_URL;
 
@@ -12,8 +10,6 @@ export default function PaymentSection({
   setPaymentMethod,
   formData,
   items,
-  totalAmount,
-  isSubscription,
   validateForm,
   loading,
   setLoading,
@@ -31,6 +27,7 @@ export default function PaymentSection({
   const handleStripePay = async (e) => {
     e.preventDefault();
     if (!validateForm()) return;
+
     try {
       setLoading(true);
       const res = await fetch(`${API_URL}/api/checkout/create-session`, {
@@ -40,67 +37,16 @@ export default function PaymentSection({
           email: formData.email,
           customer: { ...formData, email: formData.email },
           items,
+          preferredMethod: paymentMethod,
         }),
       });
+
       const data = await res.json();
-      if (!res.ok || !data.url) throw new Error(data.message || "Erreur Stripe");
+      if (!res.ok || !data.url) {
+        throw new Error(data.message || "Erreur Stripe");
+      }
+
       window.location.href = data.url;
-    } catch (err) {
-      alert(err.message);
-      setLoading(false);
-    }
-  };
-
-  const handlePayPalCreateOrder = async () => {
-    if (!validateForm()) throw new Error("Formulaire invalide");
-    const res = await fetch(`${API_URL}/api/paypal/create-order`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        email: formData.email,
-        customer: { ...formData, email: formData.email },
-        items,
-        totalAmount,
-      }),
-    });
-    const data = await res.json();
-    const orderId = data.orderId || data.id;
-    if (!res.ok || !orderId) throw new Error(data.message || "Erreur PayPal");
-    return { orderId };
-  };
-
-  const handlePayPalApprove = async (data) => {
-    try {
-      setLoading(true);
-      const approvedOrderId = data.orderId || data.orderID || data.id;
-
-      const res = await fetch(`${API_URL}/api/paypal/capture-order`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          orderId: approvedOrderId,
-          orderID: approvedOrderId,
-          email: formData.email,
-          customer: { ...formData, email: formData.email },
-          items,
-          totalAmount,
-        }),
-      });
-
-      const result = await res.json();
-
-      if (!res.ok) {
-        throw new Error(result.message || "Validation PayPal échouée");
-      }
-
-      if (!isSubscription) {
-        localStorage.removeItem("cart");
-        window.dispatchEvent(new Event("cartUpdated"));
-      }
-
-      window.location.href = `/success?paypal=true&email=${encodeURIComponent(
-        formData.email
-      )}&amount=${totalAmount}`;
     } catch (err) {
       alert(err.message);
       setLoading(false);
@@ -157,18 +103,18 @@ export default function PaymentSection({
         </div>
       </div>
 
-      {paymentMethod === "stripe" ? (
-        <button type="button" className="ckPayBtn" onClick={handleStripePay} disabled={loading}>
-          {loading ? "Redirection..." : "Payer maintenant"}
-        </button>
-      ) : (
-        <div style={{ marginTop: "20px" }}>
-          <PayPalOneTimePaymentButton
-            createOrder={handlePayPalCreateOrder}
-            onApprove={handlePayPalApprove}
-          />
-        </div>
-      )}
+      <button
+        type="button"
+        className="ckPayBtn"
+        onClick={handleStripePay}
+        disabled={loading}
+      >
+        {loading
+          ? "Redirection..."
+          : paymentMethod === "paypal"
+          ? "Payer avec PayPal"
+          : "Payer maintenant"}
+      </button>
     </div>
   );
 }
