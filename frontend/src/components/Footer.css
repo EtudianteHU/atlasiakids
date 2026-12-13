@@ -1,20 +1,19 @@
 
-
 /* ===== FOOTER + IMAGE EN BAS ===== */
-.akFooter{
-  position: relative;              /* ✅ pour .akCopy en absolute */
-  background-color: #fff;
 
+.akFooter {
+  position: relative;
+  background-color: #fff;
   background-repeat: no-repeat;
   background-position: bottom center;
   background-size: 110% auto;
-
   padding-top: 70px;
-  padding-bottom: 300px;           /* ✅ laisse la place à l'image */
+  padding-bottom: 300px;
   overflow: hidden;
 }
 
-/* ===== 4 COLONNES ===== */
+/* ===== COLONNES ===== */
+
 .akFooterInner {
   max-width: 1200px;
   margin: auto;
@@ -25,40 +24,45 @@
   align-items: start;
 }
 
-
-
 /* ===== LOGO ===== */
+
 .akLogo {
-  width:130px;
+  width: 130px;
+  height: auto;
   margin-bottom: 15px;
 }
 
 /* ===== TEXTE ===== */
+
 .akDesc {
   font-size: 18px;
   line-height: 1.7;
   color: rgba(0, 0, 0, 0.65);
 }
 
-/* ===== TITRES + 2 TRAITS CÔTE À CÔTE ===== */
+/* ===== TITRES + 2 TRAITS ===== */
+
 .akTitle {
   font-size: 22px;
   font-weight: 700;
   margin: 0 0 20px;
 }
 
-.akTitle::after{
+.akTitle::after {
   content: "";
   display: block;
   margin-top: 8px;
   height: 3px;
   width: 70px;
   background:
-    linear-gradient(#ff7b2f,#ff7b2f) left center / 22px 3px no-repeat,
-    linear-gradient(#ff7b2f,#ff7b2f) 30px center / 40px 3px no-repeat;
+    linear-gradient(#ff7b2f, #ff7b2f)
+    left center / 22px 3px no-repeat,
+    linear-gradient(#ff7b2f, #ff7b2f)
+    30px center / 40px 3px no-repeat;
 }
 
 /* ===== LISTE ===== */
+
 .akList {
   list-style: none;
   padding: 0;
@@ -90,33 +94,138 @@
   color: rgba(0, 0, 0, 0.65);
 }
 
-/* ===== SOCIAUX ===== */
-.akSocial {
+/* ===== RESEAUX SOCIAUX ===== */
+
+.akFooter .akSocial {
   display: flex;
+  align-items: center;
   gap: 12px;
-  margin-top: 18px;
+  list-style: none;
+  padding: 0;
+  margin: 18px 0 0;
 }
 
-.akSocialLink {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  border: none;
-  cursor: pointer;
+.akFooter .akSocial li {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.akFooter .akSocialLink {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: #fff;
+
+  width: 44px;
+  height: 44px;
+
+  background: #ffffff;
+  color: #333333;
+
+  border: 1px solid #e5e5e5;
+  border-radius: 50%;
+  box-sizing: border-box;
+
+  cursor: pointer;
+  overflow: hidden;
+  isolation: isolate;
+  text-decoration: none;
+  pointer-events: auto;
+
   font-family: "Poppins", sans-serif;
-  font-size: 14px;
+
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease,
+    border-color 0.3s ease;
 }
 
+/* ===== ICONES SVG ===== */
 
-.akSocialIcon {
+.akFooter .akSocialLink svg,
+.akFooter .akSocialIcon {
+  position: relative;
   width: 20px;
   height: 20px;
+  z-index: 2;
+  flex-shrink: 0;
 }
-/* ===== COPYRIGHT SUR L’HERBE ===== */
+
+/* ===== COULEURS INSTAGRAM / FACEBOOK ===== */
+
+.akFooter .instagram {
+  --social-color:  #ff7f50;
+}
+
+.akFooter .facebook {
+  --social-color: #1877f2;
+}
+
+.akFooter .akSocialLink:hover,
+.akFooter .akSocialLink:focus-visible {
+  color: #ffffff;
+  border-color: var(--social-color);
+  transform: translateY(-3px);
+}
+
+.akFooter .akSocialLink:focus-visible {
+  outline: 2px solid var(--social-color);
+  outline-offset: 3px;
+}
+
+/* ===== BLOB EFFECT ANIMATION ===== */
+
+.akFooter .blob-dl-btn__inner {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.akFooter .blob-dl-btn__blobs {
+  position: absolute;
+  inset: 0;
+}
+
+.akFooter .blob-dl-btn__blobs span {
+  position: absolute;
+  bottom: -30px;
+  width: 60%;
+  height: 60%;
+  background: var(--social-color);
+  border-radius: 50%;
+  transition: transform 0.4s ease;
+}
+
+.akFooter .blob-dl-btn__blobs span:nth-child(1) {
+  left: -15%;
+}
+
+.akFooter .blob-dl-btn__blobs span:nth-child(2) {
+  left: 10%;
+  transition-delay: 0.03s;
+}
+
+.akFooter .blob-dl-btn__blobs span:nth-child(3) {
+  left: 35%;
+  transition-delay: 0.06s;
+}
+
+.akFooter .blob-dl-btn__blobs span:nth-child(4) {
+  left: 60%;
+  transition-delay: 0.09s;
+}
+
+.akFooter .blob-effect:hover .blob-dl-btn__blobs span,
+.akFooter .blob-effect:focus-visible .blob-dl-btn__blobs span {
+  transform: translateY(-35px) scale(2.5);
+}
+
+/* ===== COPYRIGHT SUR L'HERBE ===== */
+
 .akCopy {
   position: absolute;
   bottom: 45px;
@@ -125,10 +234,11 @@
   text-align: center;
   color: white;
   font-size: 18px;
-  text-shadow: 0px 2px 5px rgba(0,0,0,0.5);
+  text-shadow: 0px 2px 5px rgba(0, 0, 0, 0.5);
 }
 
-/* ===== RESPONSIVE ===== */
+/* ===== RESPONSIVE TABLETTE ===== */
+
 @media (max-width: 1024px) {
   .akFooter {
     padding-bottom: 260px;
@@ -140,6 +250,8 @@
     gap: 40px;
   }
 }
+
+/* ===== RESPONSIVE MOBILE ===== */
 
 @media (max-width: 768px) {
   .akFooter {
@@ -153,14 +265,29 @@
     gap: 28px;
   }
 
-.akLogo {
-  width: 130px;
-  height: auto;
+  .akLogo {
+    width: 130px;
+    height: auto;
+  }
+
+  .akLink,
+  .akSocialLink {
+    pointer-events: auto;
+    position: relative;
+    z-index: 10;
+  }
 }
-.akLink,
-.akSocialLink {
-  pointer-events: auto;
-  position: relative;
-  z-index: 10;
-}
+
+/* ===== ACCESSIBILITE ===== */
+
+@media (prefers-reduced-motion: reduce) {
+  .akFooter .akSocialLink,
+  .akFooter .blob-dl-btn__blobs span {
+    transition: none;
+  }
+
+  .akFooter .akSocialLink:hover,
+  .akFooter .akSocialLink:focus-visible {
+    transform: none;
+  }
 }
