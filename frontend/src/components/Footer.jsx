@@ -30,7 +30,7 @@ export default function Footer() {
             {/* Instagram */}
             <li className="instagram">
               <a
-                href="https://www.instagram.com/atlasiakidsfr/"
+           href="https://www.instagram.com/atlasiakidsfr/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="akSocialLink blob-effect"
